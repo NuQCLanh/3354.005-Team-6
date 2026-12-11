@@ -1,0 +1,53 @@
+{
+  "repository": "/Users/emilia/IdeaProjects/3354.005-Team-6",
+  "branch": "part-3-sign-in",
+  "base_commit": "de165aec2ea1b264c453cd24075176bc3bcc5210",
+  "tested_files": "uncommitted Part 3 changes in this repository",
+  "node": "v26.3.0",
+  "authentication_tests": 45,
+  "provider": "Firebase verification mocked; real Express and SQLite",
+  "qas03": "Not run: Parts 1 and 4 unavailable",
+  "sha256": {
+    "src/auth-gateway/tokenCheck.js": "e0df426774c63bf8a967e31429105a62cbf82aad1774159be96f60bf1a1345d1",
+    "tests/auth-gateway/tokenCheck.test.js": "0b8f2c6ce9b7d2829bab6c6b6134d33218a28434849c49da2b208fc4ed3f6859",
+    "tests/security/qas03.test.js": "77b81fcdc8543867655f6f2f1252c675603ea624dda55c00129da2a4d4d0e9b3",
+    "tools/part3/signin-server.cjs": "08e69124829280ebc212923effcd7a5a2a56950dd5e17f213e2d6b0c2e8b1d6b",
+    "tools/part3/signin-test.js": "8d771d6567d3a5b19ad13c89409fcc3087e6dfcbfeeb2a6c50f3d5bd7356d705",
+    "tests/auth-gateway/signinServer.test.js": "2cc184e481c80e2ae2210b1733e5fccf3d7ad5940bf99f925aae6d66d29918e3"
+  },
+  "coverage": {
+    "lines": {
+      "total": 71,
+      "covered": 71,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 78,
+      "covered": 78,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 12,
+      "covered": 12,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 71,
+      "covered": 69,
+      "skipped": 0,
+      "pct": 97.18
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": "Unknown"
+    }
+  },
+  "local_server_tests": 6,
+  "total_tests_passed": 51,
+  "real_firebase": "Public config saved; real-account acceptance not yet performed"
+}

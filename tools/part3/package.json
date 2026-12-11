@@ -1,0 +1,20 @@
+{
+  "name": "cometeats-part3-validation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isolated Part 3 test tools; merge dependencies into the team package, not this file over theirs.",
+  "scripts": {
+    "test": "node run-tests.cjs",
+    "coverage": "node run-tests.cjs --coverage",
+    "signin": "node run-signin.cjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "firebase-admin": "^13.0.0",
+    "better-sqlite3": "^12.0.0"
+  },
+  "devDependencies": {
+    "jest": "^30.0.0",
+    "supertest": "^7.0.0"
+  }
+}
