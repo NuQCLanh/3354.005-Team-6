@@ -1,0 +1,189 @@
+
+/* Reviews (Part 6): paste at the end of styles.css */
+.reviews-heading {
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+}
+
+.review-form {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.review-form h3 {
+  font-size: 1rem;
+  margin: 0 0 0.25rem;
+}
+
+.review-hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 0.75rem;
+}
+
+.star-picker {
+  border: 0;
+  padding: 0;
+  margin: 0 0 0.85rem;
+}
+
+.star-picker legend {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 0.3rem;
+}
+
+.star-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.star-choice {
+  position: relative;
+  display: inline-flex;
+}
+
+.star-choice input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.star-choice span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #b8c1cc;
+  border-radius: 6px;
+  background: #ffffff;
+  font-weight: 600;
+}
+
+.star-choice input:checked + span {
+  background: var(--utd-green);
+  border-color: var(--utd-green);
+  color: #ffffff;
+}
+
+.star-choice input:focus-visible + span {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.review-form .field {
+  margin-bottom: 0.85rem;
+}
+
+.review-form textarea {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: #ffffff;
+  border: 1px solid #b8c1cc;
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.review-counter {
+  align-self: flex-end;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--utd-green);
+  color: #ffffff;
+  border: 1px solid var(--utd-green);
+}
+
+.btn-primary:hover {
+  background: var(--utd-green-hover);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--utd-green);
+  border: 1px solid var(--utd-green);
+}
+
+.btn-secondary:hover {
+  background: var(--tag-bg);
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-status {
+  min-height: 1.5rem;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+
+.form-status-error {
+  color: #b3261e;
+  font-weight: 600;
+}
+
+.review-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.review-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.925rem;
+  color: var(--muted);
+}
+
+.review-author {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.review-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
