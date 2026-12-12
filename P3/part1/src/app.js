@@ -14,6 +14,11 @@ function createApp(db, { tokenCheck }) {
   app.use('/api', menuQuery(db));
   app.use('/api', reviewActions(db, { tokenCheck }));
 
+  // C5 sign-in check used by the sign-in page (Part 3): verified accounts only.
+  app.post('/api/auth/check', tokenCheck, (req, res) => {
+    res.json({ verified: true, email: req.student.email, message: 'Your verified account is ready.' });
+  });
+
   // Unknown API address
   app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 
