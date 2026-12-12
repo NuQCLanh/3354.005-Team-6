@@ -11,9 +11,10 @@ const cases = [
   { id: 'T-Q02', name: 'Bearer without token', auth: 'Bearer', status: 401, source: 'ADR-03' },
   { id: 'T-Q03', name: 'random token', auth: 'Bearer random', status: 401, source: 'ADR-03' },
   { id: 'T-Q04', name: 'expired token', auth: 'Bearer expired', status: 401, source: 'ADR-03' },
-  { id: 'T-Q05', name: 'external email', auth: 'Bearer external', status: 403, source: 'FR-08' },
-  { id: 'T-Q06', name: 'deceptive email suffix', auth: 'Bearer suffix', status: 403, source: 'FR-08' },
-  { id: 'T-Q07', name: 'unverified UTD email', auth: 'Bearer unverified', status: 403, source: 'CON-01' },
+  // Any verified domain is allowed (report 3.3), so Q05/Q06 test malformed identity claims instead.
+  { id: 'T-Q05', name: 'malformed email claim', auth: 'Bearer malformed', status: 403, source: 'FR-08' },
+  { id: 'T-Q06', name: 'verification claim is text, not true', auth: 'Bearer textclaim', status: 403, source: 'CON-01, ADR-03' },
+  { id: 'T-Q07', name: 'unverified email', auth: 'Bearer unverified', status: 403, source: 'CON-01' },
   { id: 'T-Q08', name: 'development token with mode off', auth: 'Bearer test:amy@utdallas.edu', status: 401, source: 'QAS-03' },
   { id: 'T-Q09', name: 'stars 0', body: { stars: 0 }, status: 400, source: 'FR-05' },
   { id: 'T-Q10', name: 'stars 6', body: { stars: 6 }, status: 400, source: 'FR-05' },
@@ -43,8 +44,8 @@ describe('QAS-03: 20 crafted requests through the full app; real middleware, moc
     expect(db.prepare('SELECT COUNT(*) AS n FROM review_report').get().n).toBe(0);
     const claims = {
       valid: { email: 'amy@utdallas.edu', email_verified: true },
-      external: { email: 'x@gmail.com', email_verified: true },
-      suffix: { email: 'x@utdallas.edu.evil.com', email_verified: true },
+      malformed: { email: 'x@evil.com@utdallas.edu', email_verified: true },
+      textclaim: { email: 'amy@utdallas.edu', email_verified: 'true' },
       unverified: { email: 'amy@utdallas.edu', email_verified: false },
     };
     const verifyIdToken = jest.fn(async (token) => {

@@ -1,26 +1,26 @@
 # Part 3 test results
 
-Executed directly in `/Users/emilia/IdeaProjects/3354.005-Team-6` on branch `part-3-sign-in`, 11 December 2026.
+Run on branch `part-3-sign-in` after merging `origin/main` (commit 0a9c984), 11 December 2026, Node 22.
 
-Command from the repository root:
+## C5 unit and local-server tests
 
 ```sh
+npm --prefix tools/part3 ci
 npm --prefix tools/part3 run coverage -- --json --outputFile=docs/part3/evidence/auth-tests.json
 ```
 
-- Authentication: **51 passed, 0 failed, 0 skipped**.
-- C5 line coverage: **100%**; branch coverage: **97.18%**.
-- Coverage applies only to `src/auth-gateway/tokenCheck.js`, not the entire app.
-- Tests use real Express and an in-memory SQLite student table; Firebase verification is mocked.
-- QAS-03: 20 full-app cases written, **not run**, because the app/database/seed/review components are not yet present.
-- Actual Firebase sign-in: **not tested**, pending a real-account acceptance test; public config and local test server are ready.
+- **56 passed, 0 failed.** `tokenCheck.js` coverage: 100% lines, 97.18% branches (C5 only; Firebase verification is mocked).
+- Tests were updated for the any-verified-domain rule (report 3.3): T-A4 now expects a verified Gmail account to be accepted, T-A4b rejects an unverified one, T-A9 covers malformed email claims, T-A14 rejects a malformed development token.
 
-The JSON results, coverage summary and source hashes in this directory are evidence from this repository run. No passing integration or live-provider result is claimed.
+## QAS-03 (20 crafted requests through the full app)
 
+Run against Avneet's Part 1 skeleton (`P3/part1`) with Part 4's files (`P3/part4/part4`) copied over the placeholders and the real C5 middleware; Firebase verification mocked, test tokens off.
 
-Hardening checks additionally cover explicit development/test mode, oversized tokens,
-provider outages, authentication response headers, invalid timeout settings, and late
-verification after a timeout. Firebase billing/settings were not changed. These checks
-use an injected verifier and do not prove a real Firebase account is configured.
+- **20 passed, 0 failed.** Every request was rejected with the expected status, and the review and review_report tables were unchanged (case 20: first review stored, duplicate rejected with 409).
+- Cases 5 and 6 were changed because external domains are now allowed: 5 is a malformed email claim, 6 is a verification claim sent as the text "true". Both must return 403.
+- Caveat: Part 4 was not yet merged into the skeleton on `main`, so re-run after the final merge.
 
-Local smoke check: page, client script and pinned Firebase CDN modules returned HTTP 200; POST /api/auth/check without authorization returned 401. No account was created and no verification email was sent by these automated checks.
+## Not shown by these tests
+
+- Real Firebase sign-in on the redesigned page (needs a manual check with a real account).
+- Firebase console password policy.

@@ -1,7 +1,7 @@
 'use strict';
 
-const { getApps, initializeApp } = require('firebase-admin/app');
-const { getAuth } = require('firebase-admin/auth');
+// firebase-admin is loaded only when a real verifier is built, so tests that inject
+// a verifier do not load its ESM-only dependencies (jose) under Jest.
 
 // Application safeguards, not Firebase plan limits.
 const MAX_TOKEN_LENGTH = 8192;
@@ -38,6 +38,8 @@ function firebaseVerifier(projectId) {
   if (typeof projectId !== 'string' || !projectId.trim()) {
     throw new Error('Set FIREBASE_PROJECT_ID to the team Firebase project ID');
   }
+  const { getApps, initializeApp } = require('firebase-admin/app');
+  const { getAuth } = require('firebase-admin/auth');
   const id = projectId.trim();
   const name = `cometeats-auth-${id}`;
   const app = getApps().find((item) => item.name === name)

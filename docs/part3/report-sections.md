@@ -1,26 +1,30 @@
 # Part 3 report contribution
 
-Prepared against the P3 template's actual headings. These sections describe the current delivery; revise outstanding statuses after integration rather than submitting them as completed work.
+Prepared against the P3 template's headings. Statuses reflect the 11 December 2026 integration run; revise them if the code changes again.
+
+## 3.3 Deviation from P2 (add to the team's table)
+
+| P2 says | What we built | Why |
+|---|---|---|
+| FR-08: register and sign in with a UTD email | Register and sign in with **any email address whose ownership Firebase has verified** | Team decision during P3. Verification (CON-01) still proves the student owns the address, and every review/report request still requires a verified, signed-in identity. The UTD-only restriction is listed as future work in Section 6. |
 
 ## 4.7 Known defects and limitations
 
 | ID | What is wrong or incomplete | Effect on the user | Why it is still here |
 |---|---|---|---|
-| SEC-01 | Firebase web configuration has been supplied and saved. Real sign-in has not yet been demonstrated. | Students cannot yet complete the real registration/verification/review flow using this package alone. | The local diagnostic page is ready, but Email/Password settings and a real UTD-account verification test still require confirmation. |
-| SEC-02 | The 20-request QAS-03 suite is written but has not run against the full app. | Rejection and persistence behavior across C5, C4 and C6 is not yet established. | The inspected repository contains no application skeleton, shared seed/database code or review routes. Isolated C5 tests do not substitute for this evidence. |
-| SEC-03 | Basic Firebase verification does not check immediate token revocation. | A previously issued token may remain usable until it expires after an account is revoked. | The implementation follows ADR-03 and the guide's basic verification call; revocation checking and its credentials/network dependency are not implemented. |
-| SEC-04 | Firebase account creation is not restricted at the provider boundary by this middleware. | A caller bypassing the sign-up page could create a non-UTD Firebase account, although C5 rejects its protected CometEats requests. | This part enforces app access; Part 6 supplies the UI domain check. Provider-side registration enforcement is not implemented, so strict registration-only-to-UTD compliance is not claimed. |
+| SEC-01 | Accounts are not limited to @utdallas.edu (FR-08 deviation, Section 3.3). | Anyone with a verified email can post reviews, so ratings are not guaranteed to come from UTD students. | Deliberate scope change; see 3.3. |
+| SEC-02 | The redesigned sign-in/home page has not yet been re-tested with a real Firebase account. Real sign-in was tested on the earlier page. | A configuration or browser problem in the new page could block sign-in during the demo. | The redesign was completed on the submission day; automated tests mock Firebase. |
+| SEC-03 | The strong-password rule (12–128 characters, upper, lower, number, symbol) is enforced in the sign-in page. It is enforced by Firebase only if the same password policy is enabled in the Firebase console. | Without the console setting, someone calling Firebase directly could create a weaker password. | Firebase password policy is a project setting, not code. |
+| SEC-04 | Basic Firebase verification does not check immediate token revocation. | A revoked account's token may stay usable until it expires (up to one hour). | Follows ADR-03 and the guide's basic verification call. |
 
-Development test tokens are an intentional local aid, disabled by default and prohibited in production. They must remain disabled in the demo and security run. No defect-free or production-ready claim is made.
+Development test tokens are disabled by default, refused in production, and were off for the QAS-03 run.
 
 ## 6 Limitations, risks, and what we would do next
 
 | Limitation | Risk it creates | First thing we would do next with two more weeks |
 |---|---|---|
-| Real Firebase registration, email delivery and verified sign-in remain untested. | Mocked tests may pass while configuration or the real sign-in flow fails. | Confirm provider settings, complete the verified UTD flow on the local test page and later Part 6, and record real-provider acceptance results. |
-| The full-app security tests await the other components. | A route may omit TokenCheck or accept invalid input even when C5 works correctly in isolation. | Integrate the actual app and run all 20 requests, checking exact rejection status and unchanged review/report data. |
-| Registration restrictions and immediate revocation are not enforced at the provider boundary. | Unwanted Firebase accounts may be created, and revoked sessions may remain usable until token expiry. | Decide whether strict provider-side restrictions are required under FR-08, then implement and test them together with revocation handling. |
-| Hosting is the local-demo fallback, not a deployed always-on service. | Closing or suspending the laptop stops the app and import timer; QR-02 availability cannot be claimed. | Deploy with persistent storage, HTTPS and an always-running scheduler, then collect availability and scheduled-import evidence. |
-| Firebase email delivery is subject to provider quotas and availability. | Students may be unable to verify an address or reset a password during throttling/outages. | Test delivery failures and retry messages, document the configured plan's limits and monitor actual use. |
-
-These are C5-related contributions. Combine other owners' findings into the final report instead of presenting this as a complete inventory of all system limitations.
+| Any verified email may post reviews. | Non-students can influence dish ratings. | Restore the @utdallas.edu rule (one check in C5 plus a Firebase blocking function) or add UTD SSO if CON-01 is lifted. |
+| QAS-03 passed 20/20 against the real Part 1 skeleton with Part 4's routes overlaid, before Part 4 was merged into the skeleton. | The final merged app could differ from what was tested. | Re-run QAS-03 on the final merged `main` and attach the result. |
+| Revocation and provider-side password policy are not enforced in code. | Revoked sessions linger until expiry; weak passwords are possible through direct API calls. | Enable the Firebase password policy and call `verifyIdToken(token, true)` for revocation checks. |
+| Hosting is the local-demo fallback. | Closing the laptop stops the app and import timer; QR-02 availability cannot be claimed. | Deploy with persistent storage, HTTPS and an always-running scheduler. |
+| Firebase email delivery has provider quotas. | Students may be unable to verify an address during throttling. | Document the plan's limits and test retry messages. |

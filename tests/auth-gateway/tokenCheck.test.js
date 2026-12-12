@@ -66,9 +66,16 @@ test('T-A3 failed token verification is rejected (ADR-03)', async () => {
   await rejected('Bearer invalid', 401);
   expect(verify).toHaveBeenCalledWith('invalid');
 });
-test('T-A4 verified non-UTD email is rejected (FR-08)', async () => {
-  verify.mockResolvedValue({ email: 'x@gmail.com', email_verified: true });
-  await rejected('Bearer external', 403);
+test('T-A4 verified email from any domain is accepted (FR-08 as revised in report 3.3)', async () => {
+  verify.mockResolvedValue({ email: 'X@Gmail.com', email_verified: true });
+  const response = await request(appFor()).post('/protected').set('Authorization', 'Bearer external').send({});
+  expect(response.status).toBe(200);
+  expect(response.body).toEqual({ email: 'x@gmail.com' });
+  expect(students()).toEqual([{ email: 'x@gmail.com', email_verified: 1 }]);
+});
+test('T-A4b unverified non-UTD email is still rejected (CON-01)', async () => {
+  verify.mockResolvedValue({ email: 'x@gmail.com', email_verified: false });
+  await rejected('Bearer external-unverified', 403);
 });
 test('T-A5 unverified UTD email is rejected (FR-08, CON-01)', async () => {
   verify.mockResolvedValue({ email: 'amy@utdallas.edu', email_verified: false });
@@ -88,8 +95,9 @@ test.each(['Bearer', 'Bearer a b', 'Bearer a,b'])('T-A8 malformed header %s is r
   await rejected(header, 401);
   expect(verify).not.toHaveBeenCalled();
 });
-test.each(['x@utdallas.edu.evil.com', 'x@evil.com@utdallas.edu', '@utdallas.edu', ' x@utdallas.edu', null])(
-  'T-A9 invalid domain/address %s is rejected (FR-08)', async (email) => {
+test.each(['x@evil.com@utdallas.edu', '@utdallas.edu', ' x@utdallas.edu', 'x@localhost', 'x@exaïmple.com',
+  `${'a'.repeat(250)}@b.co`, '', 42, null])(
+  'T-A9 malformed email claim %s is rejected (FR-08)', async (email) => {
     verify.mockResolvedValue({ email, email_verified: true });
     await rejected('Bearer invalid-email', 403);
   });
@@ -120,9 +128,9 @@ test('T-A13 development token mode requires explicit opt-in (guide Part 3)', asy
   expect(response.body).toEqual({ email: 'amy@utdallas.edu' });
   expect(verify).not.toHaveBeenCalled();
 });
-test('T-A14 development tokens still require exact UTD domain (FR-08)', async () => {
+test('T-A14 development tokens still require a well-formed email (FR-08)', async () => {
   process.env.ALLOW_TEST_TOKENS = 'true';
-  await rejected('Bearer test:x@gmail.com', 403, appFor({}));
+  await rejected('Bearer test:not-an-email', 403, appFor({}));
 });
 test('T-A15 production refuses test-token mode (QAS-03; additional safeguard)', () => {
   process.env.NODE_ENV = 'production';
