@@ -2,7 +2,7 @@
 
 ## Q4: sign-in provider
 
-Use Firebase Authentication Email/Password, as specified by the final team guide. The user supplied the public web configuration for `cometeats-team6`. It is now saved in `public/firebase-config.js`; the local ignored `.env` sets that project ID and disables test tokens. Provider settings and a real-account acceptance test still need confirmation. The steps below remain a setup checklist, not a claim that each console step was performed.
+Use Firebase Authentication Email/Password, as specified by the final team guide. The user supplied the public web configuration for `cometeatss-team6`. It is now saved in `public/firebase-config.js`; the local ignored `.env` sets that project ID and disables test tokens. Provider settings and a real-account acceptance test still need confirmation. The steps below remain a setup checklist, not a claim that each console step was performed.
 
 1. In the Firebase console, create the team project without enabling paid billing. Record its actual project ID.
 2. Enable Authentication → Email/Password.

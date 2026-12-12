@@ -5,7 +5,7 @@ Implementation is in this repository on the existing `part-3-sign-in` branch.
 ## Files
 
 - `src/auth-gateway/tokenCheck.js`: Firebase verification, well-formed email and verified-email checks (any domain, see report 3.3); sets `req.student.email` and saves the student using parameterized SQL.
-- `public/firebase-config.js`: public configuration export; configured for the supplied cometeats-team6 Firebase project.
+- `public/firebase-config.js`: public configuration export; configured for the supplied cometeatss-team6 Firebase project.
 - `tests/auth-gateway/tokenCheck.test.js`: authentication tests with real Express/SQLite and mocked Firebase.
 - `tests/security/qas03.test.js`: all 20 crafted requests through the full application; passed 20/20 against the Part 1 skeleton with Part 4 overlaid (see evidence/RESULTS.md).
 - `tests/security/createSecurityApp.js`: one integration adapter to confirm against Part 1's app factory.
