@@ -1,0 +1,32 @@
+{
+  "status": "success",
+  "menu": {
+    "periods": {
+      "name": "Lunch",
+      "categories": [
+        {
+          "name": "Grill",
+          "items": [
+            {
+              "name": "Cheeseburger",
+              "portion": "1 each",
+              "filters": [],
+              "nutrients": [
+                { "name": "Calories", "value": "550", "uom": "kcal" },
+                { "name": "Protein (g)", "value": "30", "uom": "g" }
+              ]
+            },
+            { "name": "Veggie Burger", "portion": "1 each", "filters": [{ "name": "Vegan", "type": "label" }], "nutrients": [] }
+          ]
+        },
+        {
+          "name": "Global",
+          "items": [
+            { "name": "Chicken Tikka", "portion": "6 oz", "filters": [{ "name": "Halal", "type": "label" }] },
+            { "name": "Steamed Rice", "portion": "4 oz" }
+          ]
+        }
+      ]
+    }
+  }
+}
