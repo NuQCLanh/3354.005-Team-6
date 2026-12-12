@@ -1,13 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CometEats</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CometEats — UTD Dining Menus</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- PLACEHOLDER: Part 5 replaces this page with the menu page. -->
-  <h1>CometEats</h1>
-  <p>The menu page is coming soon.</p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">Comet<span>Eats</span></a>
+      <span id="who">
+        <a href="signin.html" class="btn-signin">Sign in</a>
+      </span>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="sr-only">Dining Hall Menu</h1>
+
+    <section class="controls-card" aria-label="Menu filters">
+      <form id="menu-controls" class="controls-grid" onsubmit="return false;">
+        <div class="field">
+          <label for="hall-select">Dining Hall</label>
+          <select id="hall-select" name="hall"></select>
+        </div>
+
+        <div class="field">
+          <label for="date-input">Date</label>
+          <input type="date" id="date-input" name="date" />
+        </div>
+
+        <div class="field">
+          <label for="meal-select">Meal</label>
+          <select id="meal-select" name="meal"></select>
+        </div>
+
+        <div class="field">
+          <label for="search-input">Search</label>
+          <input type="search" id="search-input" name="q" placeholder="Search dishes..." maxlength="50" />
+        </div>
+
+        <div class="field">
+          <label for="tag-select">Dietary Tag</label>
+          <select id="tag-select" name="tag">
+            <option value="">All</option>
+          </select>
+        </div>
+      </form>
+    </section>
+
+    <div id="last-updated" class="status-bar" aria-live="polite">Loading menu...</div>
+
+    <section id="menu-content" aria-label="Menu items"></section>
+  </main>
+
+  <script type="module" src="auth.js"></script>
+  <script type="module" src="menu.js"></script>
 </body>
 </html>

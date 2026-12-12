@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dish Details — CometEats</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">Comet<span>Eats</span></a>
+      <span id="who">
+        <a href="signin.html" class="btn-signin">Sign in</a>
+      </span>
+    </div>
+  </header>
+
+  <main class="container">
+    <a href="index.html" class="back-link">&larr; Back to Menu</a>
+
+    <!-- Part 5: Dish info & nutrition -->
+    <section id="dish-info" aria-live="polite"></section>
+
+    <!-- Part 6: Reviews, rating form & report button -->
+    <section id="reviews" aria-label="Student reviews"></section>
+  </main>
+
+  <script type="module" src="auth.js"></script>
+  <script type="module" src="dish.js"></script>
+  <script type="module" src="reviews.js"></script>
+</body>
+</html>
