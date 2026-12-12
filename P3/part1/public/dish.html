@@ -10,23 +10,64 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="index.html" class="brand">Comet<span>Eats</span></a>
-      <span id="who">
-        <a href="signin.html" class="btn-signin">Sign in</a>
-      </span>
     </div>
   </header>
 
   <main class="container">
     <a href="index.html" class="back-link">&larr; Back to Menu</a>
 
-    <!-- Part 5: Dish info & nutrition -->
     <section id="dish-info" aria-live="polite"></section>
 
-    <!-- Part 6: Reviews, rating form & report button -->
-    <section id="reviews" aria-label="Student reviews"></section>
+    <section id="reviews" aria-labelledby="reviews-heading">
+      <h2 id="reviews-heading">Student reviews</h2>
+
+      <form id="review-form">
+        <h3>Write a review</h3>
+
+        <div class="field">
+          <label for="review-stars">Star rating</label>
+          <select id="review-stars" name="stars" required>
+            <option value="">Choose a rating</option>
+            <option value="1">1 star</option>
+            <option value="2">2 stars</option>
+            <option value="3">3 stars</option>
+            <option value="4">4 stars</option>
+            <option value="5">5 stars</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="review-text">Review (optional)</label>
+          <textarea
+            id="review-text"
+            name="text"
+            rows="4"
+            maxlength="280"
+            aria-describedby="review-limit"
+          ></textarea>
+          <small id="review-limit">Maximum 280 characters</small>
+        </div>
+
+        <button type="submit">Submit review</button>
+      </form>
+
+      <p id="review-status" role="status"></p>
+
+      <h3>Recent reviews</h3>
+      <ul id="review-list">
+        <li>Loading reviews…</li>
+      </ul>
+
+      <template id="review-template">
+        <li>
+          <p class="review-rating"></p>
+          <p class="review-text"></p>
+          <button type="button" class="review-report">Report review</button>
+        </li>
+      </template>
+    </section>
   </main>
 
-  <script type="module" src="auth.js"></script>
   <script type="module" src="dish.js"></script>
   <script type="module" src="reviews.js"></script>
 </body>
